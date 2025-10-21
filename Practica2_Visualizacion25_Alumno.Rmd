@@ -161,14 +161,13 @@ library(tidyverse)
 
 load('data/weatherAUS.RData')
 
-grafico1<-ggplot(ds, aes(x = MinTemp, y = MaxTemp))
+grafico1<-ggplot(data=ds, mapping=aes(x = MinTemp, y = MaxTemp))
+grafico1+geom_point()
 
-grafico2<-ggplot(ds, aes(x = MinTemp, y = MaxTemp, color=RainTomorrow))
-
+grafico2<-ggplot(data=ds, mapping=aes(x = MinTemp, y = MaxTemp, color=RainTomorrow))
 grafico2+geom_point()
 
 grafico3<-grafico2+ggtitle('Grafico 3')
-
 grafico3+geom_point()
 
 ggsave('figs/Ejercicio1.pdf')
@@ -183,6 +182,18 @@ ggsave('figs/Ejercicio1.pdf')
 * Almacena en formato **pdf** el gráfico resultante en un fichero denominado ``Ejercicio2.pdf``.
 
 ```{r Solucion ejercicio 2}
+
+grafico1<-ggplot(data = ds, mapping = aes(x=Temp9am, y=Pressure9am))+geom_point()
+grafico1
+
+grafico2 <- ggplot(data = ds, mapping = aes(x=Temp9am, y=Pressure9am, shape = RainToday))+geom_point()
+grafico2
+
+grafico3 <- ggplot(data = ds, mapping = aes(x=Temp9am, y=Pressure9am, color = RainToday))+geom_point()
+grafico3
+
+grafico3 <- ggplot(data = ds, mapping = aes(x=Temp9am, y=Pressure9am, color = RainToday))+geom_point()+labs(title = 'Grafico 3', subtitle = 'Grafico de puntos', x='Temp 9am', y='Pressure 9am')
+grafico3
 
 ggsave('figs/Ejercicio2.pdf')
 ```
