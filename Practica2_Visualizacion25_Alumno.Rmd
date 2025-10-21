@@ -314,9 +314,9 @@ ggplot(data=DatosEjer4, mapping = aes(x=Fecha, y=Ventas, colour = Fabricante))+g
 
 ggplot(data=DatosEjer4, mapping = aes(x=Fecha, y=Ventas, colour = Fabricante))+geom_line()
 
-ggplot(data=DatosEjer4, mapping = aes(x=Fecha, y=Ventas, colour = Fabricante, linetype = Fabricante))+geom_line()
+ggplot(data=DatosEjer4, mapping = aes(x=Fecha, y=Ventas, colour = Fabricante))+geom_line(aes(linetype = Fabricante))
 
-ggplot(data=DatosEjer4, mapping = aes(x=Fecha, y=Ventas, colour = Fabricante, linetype = Fabricante))+geom_line()+labs(title = "Ventas mensuales de diferentes compañías tecnológicas")
+ggplot(data=DatosEjer4, mapping = aes(x=Fecha, y=Ventas, colour = Fabricante))+geom_line(aes(linetype = Fabricante))+labs(title = "Ventas mensuales de diferentes compañías tecnológicas")
 
 ggsave('figs/Ejercicio4.pdf')
 
@@ -363,7 +363,6 @@ Añadir barras de error a un gráfico de línea.
 
 ```{r Solucion ejercicio 5}
 
-
 ```
 
 ### **Ejercicio 6 **
@@ -375,6 +374,11 @@ El fichero ``iceRiver.RData`` contiene información del caudal de dos ríos isla
   * Almacena en formato **pdf** el gráfico resultante en un fichero denominado ``Ejercicio5.pdf``.
 
 ```{r Solucion ejercicio 6 }
+load('data/iceRiver.RData')
+library(tseries)
+?tseries::ice.river
+
+ggplot(data = ice.river.df, mapping = aes(x=time))+geom_line(aes(y=flow.vat),colour = 'red')+geom_line(aes(y=flow.jok), colour = 'blue')
 
 
 ```
