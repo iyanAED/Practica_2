@@ -210,6 +210,21 @@ ggsave('figs/Ejercicio2.pdf')
 * Almacena en formato **pdf** el gráfico resultante en un fichero denominado ``Ejercicio3.pdf``.
 
 ```{r Solucion ejercicio 3}
+load('data/iris_tidy.Rdata')
+
+str(iris.tidy)
+
+iris.grafico1 <- ggplot(data=iris.tidy, mapping = aes(x=Species, y=Value, colour = Part))+geom_point()
+iris.grafico1
+
+iris.grafico2 <- iris.grafico1+facet_grid(Measure~.)
+iris.grafico2
+
+iris.grafico3 <- iris.grafico1+facet_grid(.~Measure)
+iris.grafico3
+
+iris.grafico4 <- ggplot(data=iris.tidy, mapping = aes(x=Species, y=Value, colour = Part))+geom_jitter()
+iris.grafico4
 
 ggsave('figs/Ejercicio3.pdf') # se almacena el último gráfico generado
 ```
